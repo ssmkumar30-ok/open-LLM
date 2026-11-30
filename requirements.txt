@@ -1,0 +1,5 @@
+streamlit
+pdfminer.six
+python-docx
+beautifulsoup4
+langchain_ollama
