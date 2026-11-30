@@ -1,5 +1,5 @@
 streamlit
+huggingface_hub
 pdfminer.six
 python-docx
 beautifulsoup4
-langchain_ollama
