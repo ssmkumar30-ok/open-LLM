@@ -1,5 +1,5 @@
 streamlit
-huggingface_hub
+gorq
 pdfminer.six
 python-docx
 beautifulsoup4
