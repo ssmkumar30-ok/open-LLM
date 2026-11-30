@@ -1,13 +1,13 @@
 import streamlit as st
-from huggingface_hub import InferenceClient
 from pdfminer.high_level import extract_text as extract_pdf_text
 from docx import Document
 from bs4 import BeautifulSoup
+from groq import Groq
 
-MODEL = "meta-llama/Llama-3.1-8B-Instruct"
-MAX_CHARS = 20000  # keep long documents within the model's input limit
+MODEL = "llama-3.1-8b-instant"
+MAX_CHARS = 12000  # smaller to stay within the free tier's per-minute token limit
 
-client = InferenceClient(token=st.secrets["HF_TOKEN"])
+client = Groq(api_key=st.secrets["GROQ_API_KEY"])
 
 st.title("Document Q&A (open-source model)")
 
@@ -70,7 +70,7 @@ if st.button("Submit"):
 
         try:
             with st.spinner("Thinking..."):
-                resp = client.chat_completion(
+                resp = client.chat.completions.create(
                     model=MODEL,
                     messages=[{"role": "user", "content": prompt}],
                     max_tokens=500,
